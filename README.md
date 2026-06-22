@@ -13,26 +13,6 @@ docker-compose up --build
 - App + API: http://localhost:3000
 - Swagger UI: http://localhost:3000/swagger
 
-## Running locally
-
-**API** (.NET 10 required):
-
-```bash
-dotnet run --project api/TaxLab.Api
-```
-
-API runs on http://localhost:5244 by default.  
-Swagger UI: http://localhost:5244/swagger
-
-**Frontend** (Node.js required):
-
-```bash
-cd web
-VITE_API_URL=http://localhost:5244 npm run dev
-```
-
-Frontend runs on http://localhost:5173.
-
 ## Tests
 
 ```bash
