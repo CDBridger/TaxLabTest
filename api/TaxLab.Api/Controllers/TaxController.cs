@@ -11,9 +11,9 @@ public class TaxController : ControllerBase
 {
     private static readonly decimal[] ValidKiwiSaverRates = [0.03m, 0.04m, 0.06m, 0.08m, 0.10m];
 
-    private readonly TaxCalculationService _service;
+    private readonly ITaxCalculationService _service;
 
-    public TaxController(TaxCalculationService service)
+    public TaxController(ITaxCalculationService service)
     {
         _service = service;
     }

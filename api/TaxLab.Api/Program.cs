@@ -4,7 +4,7 @@ using TaxLab.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddScoped<TaxCalculationService>();
+builder.Services.AddScoped<ITaxCalculationService, TaxCalculationService>();
 
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy =>

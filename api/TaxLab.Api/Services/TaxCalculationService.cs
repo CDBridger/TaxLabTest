@@ -2,7 +2,7 @@ using TaxLab.Api.Models;
 
 namespace TaxLab.Api.Services;
 
-public class TaxCalculationService
+public class TaxCalculationService : ITaxCalculationService
 {
     private static readonly (decimal From, decimal? To, decimal Rate)[] Bands =
     [
