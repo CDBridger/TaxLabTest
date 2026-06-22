@@ -1,6 +1,29 @@
-@TaxLab.Api_HostAddress = http://localhost:5244
+### Calculate tax for $60k salary (all deductions)
+POST http://localhost:5244/api/tax/calculate
+Content-Type: application/json
 
-GET {{TaxLab.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "annualSalary": 60000,
+  "includeAcc": true,
+  "kiwiSaverRate": 0.03
+}
 
-###
+### Calculate tax only (no deductions)
+POST http://localhost:5244/api/tax/calculate
+Content-Type: application/json
+
+{
+  "annualSalary": 60000,
+  "includeAcc": false,
+  "kiwiSaverRate": null
+}
+
+### Zero salary (returns all zeros)
+POST http://localhost:5244/api/tax/calculate
+Content-Type: application/json
+
+{
+  "annualSalary": 0,
+  "includeAcc": false,
+  "kiwiSaverRate": null
+}
