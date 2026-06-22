@@ -1,0 +1,70 @@
+.root {
+  border-top: 1px solid var(--color-surface);
+  padding-top: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.rowLabel {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.taxAmount {
+  color: var(--color-tax);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.deductionAmount {
+  color: var(--color-deduction);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bands {
+  margin-left: 12px;
+  margin-bottom: 8px;
+}
+
+.bandRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.bandLabel {
+  color: var(--color-text-dimmer);
+  font-size: 10px;
+}
+
+.bandAmount {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.divider {
+  border-top: 1px solid var(--color-surface);
+  margin: 10px 0;
+}
+
+.takeHomeRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.takeHomeLabel {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.takeHomeAmount {
+  color: var(--color-take-home);
+  font-size: 13px;
+  font-weight: 700;
+}

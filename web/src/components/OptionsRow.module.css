@@ -1,0 +1,63 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionRow {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.optionRow[data-active="kiwisaver"] {
+  background: var(--color-ks-bg);
+  border-color: var(--color-ks-border);
+}
+
+.optionRow[data-active="acc"] {
+  background: var(--color-acc-bg);
+  border-color: var(--color-acc-border);
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkLabel input[type='checkbox'] {
+  cursor: pointer;
+}
+
+.kiwiSaverCheckbox {
+  accent-color: var(--color-accent);
+}
+
+.accCheckbox {
+  accent-color: var(--color-acc-accent);
+}
+
+.checkText {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rateSelect {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  cursor: pointer;
+  outline: none;
+}

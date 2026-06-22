@@ -1,7 +1,6 @@
-// web/src/components/ResultsBreakdown.tsx
-import type { CSSProperties } from 'react';
 import { PERIOD_DIVISORS } from '../constants';
 import type { TaxCalculationResponse, Period, TaxBand } from '../types/tax';
+import styles from './ResultsBreakdown.module.css';
 
 interface Props {
   result: TaxCalculationResponse;
@@ -23,59 +22,45 @@ function bandLabel(band: TaxBand): string {
   return `${f(band.from)} – ${f(band.to)} @ ${(band.rate * 100).toFixed(1)}%`;
 }
 
-const row: CSSProperties = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  marginBottom: '6px',
-};
-
 export function ResultsBreakdown({ result, period }: Props) {
   const d = PERIOD_DIVISORS[period];
   const activeBands = result.tax.bands.filter(b => b.amount > 0);
 
   return (
-    <div style={{ borderTop: '1px solid #1f2937', paddingTop: '12px' }}>
-      <div style={row}>
-        <span style={{ color: '#6b7280', fontSize: '12px' }}>Income Tax</span>
-        <span style={{ color: '#f87171', fontSize: '12px', fontWeight: 600 }}>
-          {fmt(result.tax.total, d)}
-        </span>
+    <div className={styles.root}>
+      <div className={styles.row}>
+        <span className={styles.rowLabel}>Income Tax</span>
+        <span className={styles.taxAmount}>{fmt(result.tax.total, d)}</span>
       </div>
 
-      <div style={{ marginLeft: '12px', marginBottom: '8px' }}>
+      <div className={styles.bands}>
         {activeBands.map((band, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '3px' }}>
-            <span style={{ color: '#4b5563', fontSize: '10px' }}>{bandLabel(band)}</span>
-            <span style={{ color: '#6b7280', fontSize: '10px' }}>{fmt(band.amount, d)}</span>
+          <div key={i} className={styles.bandRow}>
+            <span className={styles.bandLabel}>{bandLabel(band)}</span>
+            <span className={styles.bandAmount}>{fmt(band.amount, d)}</span>
           </div>
         ))}
       </div>
 
       {result.kiwiSaver != null && (
-        <div style={row}>
-          <span style={{ color: '#6b7280', fontSize: '12px' }}>KiwiSaver</span>
-          <span style={{ color: '#fbbf24', fontSize: '12px', fontWeight: 600 }}>
-            {fmt(result.kiwiSaver, d)}
-          </span>
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>KiwiSaver</span>
+          <span className={styles.deductionAmount}>{fmt(result.kiwiSaver, d)}</span>
         </div>
       )}
 
       {result.acc != null && (
-        <div style={row}>
-          <span style={{ color: '#6b7280', fontSize: '12px' }}>ACC Levy</span>
-          <span style={{ color: '#fbbf24', fontSize: '12px', fontWeight: 600 }}>
-            {fmt(result.acc, d)}
-          </span>
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>ACC Levy</span>
+          <span className={styles.deductionAmount}>{fmt(result.acc, d)}</span>
         </div>
       )}
 
-      <div style={{ borderTop: '1px solid #1f2937', margin: '10px 0' }} />
+      <div className={styles.divider} />
 
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <span style={{ color: '#f9fafb', fontSize: '13px', fontWeight: 700 }}>Take Home</span>
-        <span style={{ color: '#4ade80', fontSize: '13px', fontWeight: 700 }}>
-          {fmt(result.netAnnual, d)}
-        </span>
+      <div className={styles.takeHomeRow}>
+        <span className={styles.takeHomeLabel}>Take Home</span>
+        <span className={styles.takeHomeAmount}>{fmt(result.netAnnual, d)}</span>
       </div>
     </div>
   );
