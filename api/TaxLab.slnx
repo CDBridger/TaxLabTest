@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaxLab.Api/TaxLab.Api.csproj" />
+  <Project Path="TaxLab.Tests/TaxLab.Tests.csproj" />
+</Solution>
