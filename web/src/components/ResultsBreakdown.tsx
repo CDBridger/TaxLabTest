@@ -1,6 +1,6 @@
 // web/src/components/ResultsBreakdown.tsx
 import type { CSSProperties } from 'react';
-import { PERIOD_DIVISORS } from '../types/tax';
+import { PERIOD_DIVISORS } from '../constants';
 import type { TaxCalculationResponse, Period, TaxBand } from '../types/tax';
 
 interface Props {

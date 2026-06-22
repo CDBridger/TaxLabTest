@@ -1,8 +1,6 @@
 // web/src/components/PeriodSelector.tsx
-import { PERIOD_LABELS } from '../types/tax';
+import { PERIOD_LABELS, PERIODS } from '../constants';
 import type { Period } from '../types/tax';
-
-const PERIODS: Period[] = ['annual', 'monthly', 'fortnightly', 'weekly', 'hourly'];
 
 interface Props {
   value: Period;

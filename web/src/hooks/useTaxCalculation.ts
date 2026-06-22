@@ -1,8 +1,7 @@
 // web/src/hooks/useTaxCalculation.ts
 import { useState, useEffect, useRef } from 'react';
 import type { TaxCalculationRequest, TaxCalculationResponse } from '../types/tax';
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
+import { API_URL } from '../constants';
 
 export function useTaxCalculation(request: TaxCalculationRequest | null) {
   const [result, setResult] = useState<TaxCalculationResponse | null>(null);

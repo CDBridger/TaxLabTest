@@ -1,5 +1,5 @@
 // web/src/components/OptionsRow.tsx
-import { KIWISAVER_RATES } from '../types/tax';
+import { KIWISAVER_RATES } from '../constants';
 import type { KiwiSaverRate } from '../types/tax';
 
 interface Props {
