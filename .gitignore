@@ -2,6 +2,7 @@
 api/**/bin/
 api/**/obj/
 api/**/*.user
+api/.idea/
 
 # Node
 web/node_modules/
