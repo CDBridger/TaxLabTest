@@ -1,56 +1,39 @@
-// web/src/hooks/useTaxCalculation.ts
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { TaxCalculationRequest, TaxCalculationResponse } from '../types/tax';
 import { API_URL } from '../constants';
 
+async function fetchTaxCalculation(
+  request: TaxCalculationRequest,
+  signal: AbortSignal,
+): Promise<TaxCalculationResponse> {
+  const res = await fetch(`${API_URL}/api/tax/calculate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
+    signal,
+  });
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  return res.json();
+}
+
 export function useTaxCalculation(request: TaxCalculationRequest | null) {
-  const [result, setResult] = useState<TaxCalculationResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+  const [debouncedRequest, setDebouncedRequest] = useState(request);
 
   useEffect(() => {
-    if (!request) {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      if (abortRef.current) abortRef.current.abort();
-      setResult(null);
-      setError(null);
-      setLoading(false);
-      return;
-    }
-
-    if (timerRef.current) clearTimeout(timerRef.current);
-
-    timerRef.current = setTimeout(async () => {
-      if (abortRef.current) abortRef.current.abort();
-      abortRef.current = new AbortController();
-
-      setLoading(true);
-      setError(null);
-      try {
-        const res = await fetch(`${API_URL}/api/tax/calculate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(request),
-          signal: abortRef.current.signal,
-        });
-        if (!res.ok) throw new Error(`API error: ${res.status}`);
-        const data: TaxCalculationResponse = await res.json();
-        setResult(data);
-      } catch (e) {
-        if (e instanceof Error && e.name === 'AbortError') return;
-        setError(e instanceof Error ? e.message : 'Unknown error');
-        setResult(null);
-      } finally {
-        setLoading(false);
-      }
-    }, 300);
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    const timer = setTimeout(() => setDebouncedRequest(request), 300);
+    return () => clearTimeout(timer);
   }, [request?.annualSalary, request?.includeAcc, request?.kiwiSaverRate]);
 
-  return { result, loading, error };
+  const { data, isFetching, error } = useQuery({
+    queryKey: ['tax', debouncedRequest],
+    queryFn: ({ signal }) => fetchTaxCalculation(debouncedRequest!, signal),
+    enabled: !!debouncedRequest,
+  });
+
+  return {
+    result: data ?? null,
+    loading: isFetching,
+    error: error instanceof Error ? error.message : error ? 'Unknown error' : null,
+  };
 }
