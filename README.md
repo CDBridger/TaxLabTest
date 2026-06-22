@@ -15,6 +15,19 @@ docker-compose up --build
 - App + API: http://localhost:3000
 - Swagger UI: http://localhost:3000/swagger
 
+## TypeScript type generation
+
+Frontend types are generated from the OpenAPI spec at Docker build time — no manual sync required.
+
+To regenerate locally after an API change (requires Docker to be running):
+
+```bash
+cd web
+npm run generate:types
+```
+
+This hits `http://localhost:3000/swagger/v1/swagger.json` and writes `src/types/api.generated.ts`. Commit the updated file so the contract change is visible in the PR diff.
+
 ## Tests
 
 ```bash
