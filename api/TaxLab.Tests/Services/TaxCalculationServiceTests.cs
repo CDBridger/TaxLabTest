@@ -1,11 +1,14 @@
 using TaxLab.Api.Models;
+using TaxLab.Api.Repositories;
 using TaxLab.Api.Services;
 
 namespace TaxLab.Tests.Services;
 
 public class TaxCalculationServiceTests
 {
-    private readonly TaxCalculationService _sut = new();
+    private readonly TaxCalculationService _sut = new(
+        new InMemoryTaxBandRepository(),
+        new InMemoryAccSettingsRepository());
 
     [Fact]
     public void Calculate_ZeroSalary_ReturnsAllZeros()

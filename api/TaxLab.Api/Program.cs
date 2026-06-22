@@ -1,10 +1,13 @@
-// api/TaxLab.Api/Program.cs
+using TaxLab.Api.Repositories;
 using TaxLab.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddScoped<ITaxCalculationService, TaxCalculationService>();
+builder.Services.AddSingleton<ITaxBandRepository, InMemoryTaxBandRepository>();
+builder.Services.AddSingleton<IAccSettingsRepository, InMemoryAccSettingsRepository>();
+builder.Services.AddSingleton<IKiwiSaverRateRepository, InMemoryKiwiSaverRateRepository>();
 
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy =>
