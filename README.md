@@ -10,6 +10,7 @@ docker-compose up --build
 
 - Frontend: http://localhost:3000
 - API: http://localhost:5001
+- Swagger UI: http://localhost:5001/swagger
 
 > **macOS note:** Port 5000 is reserved by AirPlay. The compose file maps the API to port 5001.
 
@@ -21,7 +22,8 @@ docker-compose up --build
 dotnet run --project api/TaxLab.Api
 ```
 
-API runs on http://localhost:5244 by default.
+API runs on http://localhost:5244 by default.  
+Swagger UI: http://localhost:5244/swagger
 
 **Frontend** (Node.js required):
 
