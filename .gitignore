@@ -1,0 +1,15 @@
+# .NET
+api/**/bin/
+api/**/obj/
+api/**/*.user
+
+# Node
+web/node_modules/
+web/dist/
+
+# Superpowers
+.superpowers/
+
+# Env
+.env
+.env.local
