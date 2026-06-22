@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useDebounce } from 'use-debounce';
 import type { TaxCalculationRequest, TaxCalculationResponse } from '../types/tax';
 import { API_URL } from '../constants';
 
@@ -18,12 +18,7 @@ async function fetchTaxCalculation(
 }
 
 export function useTaxCalculation(request: TaxCalculationRequest | null) {
-  const [debouncedRequest, setDebouncedRequest] = useState(request);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedRequest(request), 300);
-    return () => clearTimeout(timer);
-  }, [request?.annualSalary, request?.includeAcc, request?.kiwiSaverRate]);
+  const [debouncedRequest] = useDebounce(request, 300);
 
   const { data, isFetching, error } = useQuery({
     queryKey: ['tax', debouncedRequest],
