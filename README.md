@@ -2,6 +2,8 @@
 
 Calculates NZ income tax, ACC levy, and KiwiSaver contributions from an annual salary.
 
+![TaxLab UI](UI.png)
+
 ## Running with Docker
 
 Single container — the .NET API serves the React frontend from `wwwroot/`.
