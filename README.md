@@ -4,15 +4,14 @@ Calculates NZ income tax, ACC levy, and KiwiSaver contributions from an annual s
 
 ## Running with Docker
 
+Single container — the .NET API serves the React frontend from `wwwroot/`.
+
 ```bash
 docker-compose up --build
 ```
 
-- Frontend: http://localhost:3000
-- API: http://localhost:5001
-- Swagger UI: http://localhost:5001/swagger
-
-> **macOS note:** Port 5000 is reserved by AirPlay. The compose file maps the API to port 5001.
+- App + API: http://localhost:3000
+- Swagger UI: http://localhost:3000/swagger
 
 ## Running locally
 
@@ -48,6 +47,7 @@ dotnet test api/
 - `TaxCalculationService` — pure calculation logic, injected via `ITaxCalculationService`
 - Repository pattern for configuration data (`ITaxBandRepository`, `IAccSettingsRepository`, `IKiwiSaverRateRepository`) — currently in-memory, swappable for database persistence
 - xUnit tests covering all tax bands, ACC, KiwiSaver, and net pay calculations
+- Serves the React SPA from `wwwroot/` in Docker via `UseStaticFiles()` + `MapFallbackToFile`
 
 **Frontend** (`web/`) — React 19 + TypeScript + Vite.
 

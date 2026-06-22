@@ -1,6 +1,6 @@
 import type { Period } from './types/tax';
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:5000';
+export const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:5244';
 
 export const KIWISAVER_RATES = [0.03, 0.04, 0.06, 0.08, 0.10] as const;
 

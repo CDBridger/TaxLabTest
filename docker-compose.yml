@@ -1,16 +1,6 @@
 # docker-compose.yml
 services:
-  api:
-    build: ./api
+  app:
+    build: .
     ports:
-      - "5001:5000"
-
-  web:
-    build:
-      context: ./web
-      args:
-        VITE_API_URL: http://localhost:5001
-    ports:
-      - "3000:80"
-    depends_on:
-      - api
+      - "3000:5000"
