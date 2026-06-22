@@ -34,8 +34,8 @@ export function ResultsBreakdown({ result, period }: Props) {
       </div>
 
       <div className={styles.bands}>
-        {activeBands.map((band, i) => (
-          <div key={i} className={styles.bandRow}>
+        {activeBands.map((band) => (
+          <div key={band.from} className={styles.bandRow}>
             <span className={styles.bandLabel}>{bandLabel(band)}</span>
             <span className={styles.bandAmount}>{fmt(band.amount, d)}</span>
           </div>

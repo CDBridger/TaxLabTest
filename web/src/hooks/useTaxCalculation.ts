@@ -13,8 +13,8 @@ async function fetchTaxCalculation(
     body: JSON.stringify(request),
     signal,
   });
-  if (!res.ok) throw new Error(`API error: ${res.status}`);
-  return res.json();
+  if (!res.ok) throw new Error(`API error: ${res.status.toString()}`);
+  return res.json() as Promise<TaxCalculationResponse>;
 }
 
 export function useTaxCalculation(request: TaxCalculationRequest | null) {
@@ -22,13 +22,16 @@ export function useTaxCalculation(request: TaxCalculationRequest | null) {
 
   const { data, isFetching, error } = useQuery({
     queryKey: ['tax', debouncedRequest],
-    queryFn: ({ signal }) => fetchTaxCalculation(debouncedRequest!, signal),
-    enabled: !!debouncedRequest,
+    queryFn: ({ signal }) => {
+      if (debouncedRequest === null) throw new Error('Query enabled but request is null');
+      return fetchTaxCalculation(debouncedRequest, signal);
+    },
+    enabled: debouncedRequest !== null,
   });
 
   return {
     result: data ?? null,
     loading: isFetching,
-    error: error instanceof Error ? error.message : error ? 'Unknown error' : null,
+    error: error instanceof Error ? error.message : null,
   };
 }

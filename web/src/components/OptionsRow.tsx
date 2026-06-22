@@ -25,7 +25,7 @@ export function OptionsRow({
           <input
             type="checkbox"
             checked={includeKiwiSaver}
-            onChange={e => onKiwiSaverToggle(e.target.checked)}
+            onChange={e => { onKiwiSaverToggle(e.target.checked); }}
             className={styles.kiwiSaverCheckbox}
           />
           <span className={styles.checkText}>KiwiSaver</span>
@@ -33,7 +33,7 @@ export function OptionsRow({
         {includeKiwiSaver && (
           <select
             value={kiwiSaverRate}
-            onChange={e => onKiwiSaverRateChange(Number(e.target.value) as KiwiSaverRate)}
+            onChange={e => { onKiwiSaverRateChange(Number(e.target.value) as KiwiSaverRate); }}
             className={styles.rateSelect}
           >
             {KIWISAVER_RATES.map(rate => (
@@ -53,7 +53,7 @@ export function OptionsRow({
           <input
             type="checkbox"
             checked={includeAcc}
-            onChange={e => onAccToggle(e.target.checked)}
+            onChange={e => { onAccToggle(e.target.checked); }}
             className={styles.accCheckbox}
           />
           <span className={styles.checkText}>Include ACC Levy</span>

@@ -13,7 +13,7 @@ export function PeriodSelector({ value, onChange }: Props) {
       <span className={styles.label}>Show as</span>
       <select
         value={value}
-        onChange={e => onChange(e.target.value as Period)}
+        onChange={e => { onChange(e.target.value as Period); }}
         className={styles.select}
       >
         {PERIODS.map(p => (

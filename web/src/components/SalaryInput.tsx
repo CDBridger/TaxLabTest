@@ -15,7 +15,7 @@ export function SalaryInput({ value, onChange }: Props) {
           type="number"
           min="0"
           value={value}
-          onChange={e => onChange(e.target.value)}
+          onChange={e => { onChange(e.target.value); }}
           placeholder="0"
           className={styles.input}
         />
